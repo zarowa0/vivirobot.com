@@ -1,0 +1,34 @@
+CzystyDom — Instrukcja wdrożenia FTP (v2.0)
+==========================================
+
+Wszystkie ścieżki w plikach są WZGLĘDNE (assets/, ldb/, webp/), więc strona
+działa 1:1 zarówno w podkatalogu testowym (np. twojadomena.pl/odkurzacze/), jak i
+w katalogu głównym domeny docelowej (public_html/).
+
+1. Wgranie przez FTP
+   - Rozpakuj archiwum i wgraj wszystkie pliki i foldery.
+   - Włącz w kliencie FTP (np. FileZilla) pokazywanie ukrytych plików,
+     aby razem z resztą wgrał się plik .htaccess.
+   - Zapisuj edytowane pliki w kodowaniu UTF-8 bez BOM.
+
+2. Gdzie uzupełniać treści
+   - Linki partnerskie sklepów (roboty + pionowe): ldb/wp-roboty.json
+     Przykład:
+     {
+       "qrevo-s-pro": "https://sklep.pl/roborock-qrevo-s-pro",
+       "dyson-v15-detect": "https://sklep.pl/dyson-v15-detect"
+     }
+   - Roboty sprzątające, poradnik 01–08 i FAQ: assets/app.js
+   - Odkurzacze pionowe, sekcja „Robot czy pionowy”, duety 1+1, poradnik 09–10:
+     assets/sticks-data.js oraz assets/sticks-app.js
+   - Miniaturki produktów: webp/roboty/ (26 plików WebP) i webp/pionowe/ (22 pliki WebP)
+
+3. Odświeżanie cache po zmianach w CSS lub JS
+   - W pliku index.html zwiększ numer wersji ?v=2.0 (np. na ?v=2.1)
+     przy assets/style.css, assets/app.js, assets/sticks-data.js i assets/sticks-app.js.
+   - Plik ldb/wp-roboty.json ma krótki cache (5 minut), więc linki
+     odświeżają się szybko bez zmiany kodu.
+
+4. Przenosiny na docelową domenę
+   - W pliku .htaccess możesz odkomentować przekierowanie z www na bez www,
+     ochronę przed hotlinkingiem (wpisując swoją domenę) oraz ErrorDocument.

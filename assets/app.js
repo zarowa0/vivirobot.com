@@ -22,6 +22,7 @@
     'q10-vf-plus': 'webp/roboty/q10-vf-plus.webp',
     'dreame-d20-plus': 'webp/roboty/dreame-d20-plus.webp',
     'q7-bf-plus': 'webp/roboty/q7-bf-plus.webp',
+    'iq660-plus': 'webp/roboty/iq660-plus.webp',
     'xiaomi-s20-plus': 'webp/roboty/xiaomi-s20-plus.webp',
     'roomba-115': 'webp/roboty/roomba-115.webp',
     'xiaomi-5-pro': 'webp/roboty/xiaomi-5-pro.webp',
@@ -2277,7 +2278,32 @@
     const chosen = compareKeys.map(k => ROBOTS.find(r => r.klucz === k)).filter(Boolean);
     compareBarEl.hidden = chosen.length === 0;
     compareCountEl.textContent = (locale === 'pl' ? 'Do porównania (' : 'Selected to compare (') + chosen.length + '/3):';
-    compareNamesEl.textContent = chosen.map(r => r.model).join(' · ');
+    compareNamesEl.innerHTML = '';
+    const chips = el('div', 'compare-chips');
+    chosen.forEach(r => {
+      const chip = el('span', 'compare-chip');
+      const thumb = ROBOT_THUMBNAILS[r.klucz];
+      if (thumb) {
+        const img = el('img', 'compare-chip-img');
+        img.src = thumb;
+        img.alt = '';
+        img.width = 22;
+        img.height = 22;
+        chip.appendChild(img);
+      }
+      chip.appendChild(el('span', 'compare-chip-label', r.model));
+      const rm = el('button', 'compare-chip-rm', '×');
+      rm.type = 'button';
+      rm.setAttribute('aria-label', (locale === 'pl' ? 'Usuń ' : 'Remove ') + r.model);
+      rm.addEventListener('click', () => {
+        compareKeys = compareKeys.filter(k => k !== r.klucz);
+        updateCompareBar();
+        renderRanking();
+      });
+      chip.appendChild(rm);
+      chips.appendChild(chip);
+    });
+    compareNamesEl.appendChild(chips);
     compareOpenEl.disabled = chosen.length < 2;
     compareOpenEl.textContent = chosen.length < 2 ? t.compareNeedOneMore : t.compareOpen;
   }
@@ -2295,8 +2321,13 @@
     presetsEl.innerHTML = '';
     presetsEl.appendChild(el('span', 'presets-label', t.quickChoice));
     t.quickPresets.forEach(preset => {
-      const btn = el('button', 'preset-btn', preset.label);
+      const active =
+        budget === preset.budget &&
+        selectedNeeds.size === preset.needs.length &&
+        preset.needs.every(k => selectedNeeds.has(k));
+      const btn = el('button', 'preset-btn preset-btn--teal' + (active ? ' is-active' : ''), preset.label);
       btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(active));
       btn.addEventListener('click', () => {
         selectedNeeds.clear();
         preset.needs.forEach(k => selectedNeeds.add(k));
@@ -2356,7 +2387,9 @@
 
   function renderRanking() {
     const t = LOCALES[locale].ranking;
+    const tipsBundle = window.__CZYSTYDOM_TIPS__ && window.__CZYSTYDOM_TIPS__.LOCALES[locale];
     const items = getFilteredRobots();
+    const isTiles = listEl.classList.contains('is-tiles');
     countEl.textContent = t.resultsPrefix + ' ' + formatCount(items.length);
     resetTopEl.textContent = t.clearFilters;
     resetTopEl.hidden = !(budget > 0 || selectedNeeds.size > 0 || sortField !== '');
@@ -2377,7 +2410,147 @@
     items.forEach((robot, idx) => {
       const copy = t.robotCopy[robot.klucz];
       const isLeader = idx === 0;
+      const tipText = tipsBundle && tipsBundle.robotTips ? tipsBundle.robotTips[robot.klucz] : '';
+      const tipLabel = tipsBundle ? tipsBundle.tipLabel : 'Tip: ';
+      const tipBadge = tipsBundle ? tipsBundle.tipBadge : 'Tip';
+      const safeUrl = sanitizeUrl(affiliateLinks[robot.klucz]);
+      const compared = compareKeys.includes(robot.klucz);
+
+      if (isTiles) {
+        const li = el('li', isLeader ? 'product-tile product-tile--leader' : 'product-tile');
+        li.id = 'item-' + robot.klucz;
+
+        const media = el('div', 'tile-media');
+        media.appendChild(el('span', isLeader ? 'tile-rank tile-rank--teal' : 'tile-rank', String(idx + 1)));
+        if (isLeader) media.appendChild(el('span', 'tile-leader-badge', t.leaderBadge));
+        const markWrap = el('div', 'tile-media-inner');
+        const thumbSrc = ROBOT_THUMBNAILS[robot.klucz];
+        if (thumbSrc) {
+          const img = el('img', 'tile-photo');
+          img.src = thumbSrc;
+          img.alt = robot.marka + ' ' + robot.model;
+          img.width = 280;
+          img.height = 280;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', () => { img.replaceWith(createFallbackMark(robot.marka.toLowerCase(), robot.marka, 'tile')); });
+          markWrap.appendChild(img);
+        } else {
+          markWrap.appendChild(createFallbackMark(robot.marka.toLowerCase(), robot.marka, 'row'));
+        }
+        media.appendChild(markWrap);
+        li.appendChild(media);
+
+        const body = el('div', 'tile-body');
+        const brandLine = el('p', 'tile-brand', robot.marka);
+        if (robot.status === 'limited' || robot.status === 'discontinued') {
+          brandLine.appendChild(document.createTextNode(' · '));
+          brandLine.appendChild(el('span', 'status-tag--' + robot.status, t.statusLabels[robot.status]));
+        }
+        body.appendChild(brandLine);
+        body.appendChild(el('h3', 'tile-title', robot.model));
+        body.appendChild(el('p', 'tile-price tile-price--teal', copy.widelki));
+
+        const specs = el('dl', 'tile-specs');
+        const s1 = el('div');
+        s1.appendChild(el('dt', '', t.colSuction));
+        s1.appendChild(el('dd', '', formatSuction(robot.pa)));
+        const s2 = el('div');
+        s2.appendChild(el('dt', '', t.colHeight));
+        s2.appendChild(el('dd', robot.wys === null ? 'is-muted' : '', formatHeight(robot.wys)));
+        const s3 = el('div', 'tile-spec-wide');
+        s3.appendChild(el('dt', '', t.colDock));
+        s3.appendChild(el('dd', '', t.dockLabels[robot.baza]));
+        specs.appendChild(s1);
+        specs.appendChild(s2);
+        specs.appendChild(s3);
+        body.appendChild(specs);
+
+        if (tipText) {
+          const tipPrev = el('p', 'tile-tip-preview');
+          tipPrev.appendChild(el('span', 'tile-tip-preview-text', tipText));
+          body.appendChild(tipPrev);
+        }
+
+        const details = el('details', 'robot-details tile-details');
+        details.appendChild(el('summary', '', t.detailsSummary + ' ▾'));
+        const stack = el('div', 'tile-details-stack');
+        const p1 = el('p');
+        p1.appendChild(el('span', 'detail-plus', t.plusLabel));
+        p1.appendChild(document.createTextNode(copy.zalety));
+        const p2 = el('p');
+        p2.appendChild(el('span', 'detail-minus', t.minusLabel));
+        p2.appendChild(document.createTextNode(copy.wada));
+        const p3 = el('p');
+        p3.appendChild(el('span', 'detail-for', t.forLabel));
+        p3.appendChild(document.createTextNode(copy.dla));
+        stack.appendChild(p1);
+        stack.appendChild(p2);
+        stack.appendChild(p3);
+        if (tipText) {
+          const tipBox = el('p', 'tip-box');
+          tipBox.appendChild(el('strong', 'tip-box-label', tipLabel));
+          tipBox.appendChild(document.createTextNode(tipText));
+          stack.appendChild(tipBox);
+        }
+        if (robot.batteryMah || robot.mopType) {
+          const meta = el('p', 'details-meta');
+          if (robot.batteryMah) {
+            const bSpan = el('span');
+            bSpan.appendChild(el('strong', '', t.batteryLabel + ' '));
+            bSpan.appendChild(document.createTextNode(robot.batteryMah + ' mAh'));
+            meta.appendChild(bSpan);
+          }
+          if (robot.mopType) {
+            const mSpan = el('span');
+            mSpan.appendChild(el('strong', '', t.mopLabel + ' '));
+            mSpan.appendChild(document.createTextNode(t.mopLabels[robot.mopType]));
+            meta.appendChild(mSpan);
+          }
+          stack.appendChild(meta);
+        }
+        const alt = ROBOT_ALT_IMAGES[robot.klucz];
+        if (alt) {
+          const fig = el('figure', 'details-alt details-alt--tile');
+          const aImg = el('img');
+          aImg.src = alt.src;
+          aImg.alt = robot.marka + ' ' + robot.model + ' — ' + t.altImageLabels[alt.kind];
+          aImg.loading = 'lazy';
+          aImg.decoding = 'async';
+          fig.appendChild(aImg);
+          fig.appendChild(el('figcaption', '', t.altImageLabels[alt.kind]));
+          stack.appendChild(fig);
+        }
+        details.appendChild(stack);
+        body.appendChild(details);
+
+        const actions = el('div', 'tile-actions');
+        if (safeUrl) {
+          const a = el('a', isLeader ? 'shop-btn shop-btn--teal' : 'shop-btn', t.shopBtn);
+          a.href = safeUrl;
+          a.target = '_blank';
+          a.rel = 'nofollow sponsored noopener noreferrer';
+          actions.appendChild(a);
+        } else {
+          const s = el('span', 'shop-btn shop-btn--disabled', t.shopBtn);
+          s.setAttribute('aria-disabled', 'true');
+          s.title = t.shopUnavailableTitle;
+          actions.appendChild(s);
+        }
+        const cBtn = el('button', 'compare-toggle', compared ? t.compareAdded : t.compareAdd);
+        cBtn.type = 'button';
+        cBtn.setAttribute('aria-pressed', String(compared));
+        cBtn.addEventListener('click', () => toggleCompare(robot.klucz));
+        actions.appendChild(cBtn);
+        body.appendChild(actions);
+
+        li.appendChild(body);
+        listEl.appendChild(li);
+        return;
+      }
+
       const li = el('li', isLeader ? 'robot-row robot-row--leader' : 'robot-row');
+      li.id = 'item-' + robot.klucz;
       const main = el('div', 'robot-main');
 
       main.appendChild(el('div', 'robot-rank', String(idx + 1)));
@@ -2390,6 +2563,10 @@
       if (isLeader) {
         brandLine.appendChild(document.createTextNode(' · '));
         brandLine.appendChild(el('span', 'leader-tag', t.leaderBadge));
+      }
+      if (tipText) {
+        brandLine.appendChild(document.createTextNode(' '));
+        brandLine.appendChild(el('span', 'tip-pill-inline', tipBadge));
       }
       if (robot.status === 'limited' || robot.status === 'discontinued') {
         brandLine.appendChild(document.createTextNode(' · '));
@@ -2410,7 +2587,6 @@
       main.appendChild(buildSpec(t.dockLabels[robot.baza], t.colDock, false));
 
       const actionWrap = el('div', 'robot-action');
-      const safeUrl = sanitizeUrl(affiliateLinks[robot.klucz]);
       if (safeUrl) {
         const a = el('a', 'shop-btn', t.shopBtn);
         a.href = safeUrl;
@@ -2443,6 +2619,12 @@
       grid.appendChild(p2);
       grid.appendChild(p3);
       details.appendChild(grid);
+      if (tipText) {
+        const tipBox = el('p', 'tip-box');
+        tipBox.appendChild(el('strong', 'tip-box-label', tipLabel));
+        tipBox.appendChild(document.createTextNode(tipText));
+        details.appendChild(tipBox);
+      }
       if (robot.batteryMah || robot.mopType) {
         const meta = el('p', 'details-meta');
         if (robot.batteryMah) {
@@ -2473,7 +2655,6 @@
       }
       footer.appendChild(details);
 
-      const compared = compareKeys.includes(robot.klucz);
       const cBtn = el('button', 'compare-toggle', compared ? t.compareAdded : t.compareAdd);
       cBtn.type = 'button';
       cBtn.setAttribute('aria-pressed', String(compared));
@@ -2839,6 +3020,7 @@
     });
   });
 
+  document.addEventListener('czystydom:rerender-robots', renderRanking);
   renderAll();
 
   fetch(AFFILIATE_LINKS_URL)
