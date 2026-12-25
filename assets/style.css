@@ -4138,3 +4138,254 @@ dialog.htaccess-dialog::backdrop {
   text-decoration: none;
 }
 
+/* ---------- AliExpress Catalogs & Quad Category Switcher ---------- */
+.cat-tabs--quad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 680px) {
+  .cat-tabs--quad {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cat-tab--ali-robots.is-active {
+  border-color: #d97706;
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+  box-shadow: 0 10px 24px -12px rgba(217, 119, 6, 0.35);
+}
+
+.cat-tab--ali-robots.is-active .cat-tab-title,
+.cat-tab--ali-robots.is-active .cat-tab-count {
+  color: #b45309;
+}
+
+.cat-tab--ali-sticks.is-active {
+  border-color: #0d9488;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+  box-shadow: 0 10px 24px -12px rgba(13, 148, 136, 0.32);
+}
+
+.cat-tab--ali-sticks.is-active .cat-tab-title,
+.cat-tab--ali-sticks.is-active .cat-tab-count {
+  color: #0f766e;
+}
+
+.eyebrow-amber {
+  color: #b45309;
+}
+
+.ali-panel-lead {
+  max-width: 68ch;
+  margin-top: 8px;
+}
+
+.preset-btn--amber {
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #92400e;
+  background: #fffbeb;
+}
+
+.preset-btn--amber:hover,
+.preset-btn--amber[aria-pressed='true'] {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.tile-rank--amber {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.tile-rank--slate {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.tile-sold-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.92);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.tile-sold-badge--teal {
+  background: rgba(15, 118, 110, 0.92);
+}
+
+.tile-price--amber {
+  color: #b45309;
+}
+
+.tile-price--slate {
+  color: #0f766e;
+}
+
+.tile-rating {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  font-family: var(--font-body);
+}
+
+.tile-profile {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.verify-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+}
+
+.verify-tag--verified {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.verify-tag--listing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.verify-tag--mismatch {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tile-tip-preview--ali {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+.tip-pill-inline--amber {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.shop-btn--amber {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.shop-btn--amber:hover {
+  background: #b45309;
+}
+
+.product-tile--ali-leader {
+  border-color: rgba(217, 119, 6, 0.48);
+}
+
+.product-tile--ali-stick-leader {
+  border-color: rgba(13, 148, 136, 0.48);
+}
+
+.details-alt--ali img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.ali-checklist-card,
+.ali-discrepancy-card {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.ali-checklist-card h3,
+.ali-discrepancy-card h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.ali-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.ali-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.ali-check-item h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.ali-check-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.ali-discrepancy-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ali-discrepancy-table th,
+.ali-discrepancy-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ali-discrepancy-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  background: #f8fafc;
+}
+
+.discrepancy-ali {
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.discrepancy-ok {
+  color: #166534;
+  font-weight: 600;
+}
+
+

@@ -1,16 +1,16 @@
 # CzystyDom
 
-> Bilingual (Polish & English) static comparison guide covering 20 robot vacuums, 20 cordless stick vacuums, 28 real-home edge-case scenarios, 10 practical buying guides, and 22 structured FAQs. Every page is 100% pre-rendered HTML with zero JavaScript required to read any content.
+> Bilingual (Polish & English) static comparison guide covering 20 EU/PL robot vacuums, 20 EU/PL cordless stick vacuums, 20 AliExpress robot vacuums, 20 AliExpress cordless stick vacuums (80 models total), 28 real-home edge-case scenarios, 10 practical buying guides, and 22 structured FAQs. Every page is 100% pre-rendered HTML with zero JavaScript required to read any content.
 
 ## Main Pages
-- Polish Home (Lineup, Versus, Advisor, Guides, FAQ): index.html
-- English Home (Lineup, Versus, Advisor, Guides, FAQ): en/index.html
+- Polish Home (Lineup, AliExpress Catalogs, Versus, Advisor, Guides, FAQ): index.html
+- English Home (Lineup, AliExpress Catalogs, Versus, Advisor, Guides, FAQ): en/index.html
 - Field Notes / Situations (PL): sytuacje/index.html
 - Field Notes / Situations (EN): en/sytuacje/index.html
 - Legal & Contact (PL): regulamin/index.html, polityka-prywatnosci/index.html, polityka-cookies/index.html, kontakt/index.html
 - Legal & Contact (EN): en/regulamin/index.html, en/polityka-prywatnosci/index.html, en/polityka-cookies/index.html, en/kontakt/index.html
 
-## 20 Robot Vacuums
+## 20 Robot Vacuums (EU/PL)
 1. Roborock Qrevo S Pro — 18500 Pa, 9.65 cm, ok. 1399–2499 zł
 2. ECOVACS DEEBOT T50 PRO OMNI — 15000 Pa, 8.1 cm, ok. 1699–2499 zł
 3. iRobot Roomba Plus 515 Combo — 22000 Pa, 8.35 cm, 1399–1499 zł
@@ -32,7 +32,7 @@
 19. Xiaomi Robot Vacuum 5 Pro — 20000 Pa, 8.8 cm, ok. 1899 zł*
 20. MOVA P10 Pro Ultra — 13000 Pa, 10.38 cm, ost. ok. 1199 zł*
 
-## 20 Cordless Stick Vacuums
+## 20 Cordless Stick Vacuums (EU/PL)
 1. Dreame R20 — 190 AW / 27 000 Pa, max 90 min, ok. 929 zł
 2. Dyson V15 Detect Absolute (2026) — 240 AW, max 60 min, ok. 2399 zł
 3. Shark PowerDetect Speed — brak AW (silnik 350 W), max 60 min, ok. 1299 zł
@@ -53,6 +53,50 @@
 18. Shark PowerLite — brak AW (silnik 350 W), max 40 min, ok. 749 zł
 19. Tefal X-Force Flex 9.60 Auto — 100 AW, max 45 min, ok. 899 zł
 20. Xiaomi Mijia Vacuum Cleaner 4C — 170 AW / 20 kPa, max 75 min, ok. 548 zł
+
+## 20 Robot Vacuums (AliExpress Snapshot 25 Dec 2026)
+1. ILIFE A30 Pro — 10 000 Pa, 592,79 zł, 40k+ sold
+2. ILIFE V20 — 5 000 Pa, 345,39 zł, 8k+ sold
+3. JONR P20 Pro — 8 000 Pa, 1 185,59 zł, 6k+ sold
+4. ILIFE V30 — 10 000 Pa, 415,99 zł, 2k+ sold
+5. ABIR X9 — 6 500 Pa, 622,19 zł, 2k+ sold
+6. ILIFE V5s Ultra — 4 000 Pa, 321,19 zł, 1k+ sold
+7. ABIR X8 — 6 500 Pa, 462,59 zł, 1k+ sold
+8. Xiaomi Robot Vacuum 5 — 20 000 Pa, 2 266,99 zł, 978 sold
+9. Liectroux C7 — 6 000 Pa, 462,19 zł, 913 sold
+10. LEFANT M3L — 12 000 Pa, 991,79 zł, 865 sold
+11. ILIFE T20s Ultra — 10 000 Pa, 682,59 zł, 793 sold
+12. ECOVACS DEEBOT T30e OMNI — 25 000 Pa, 993,39 zł, 534 sold
+13. Liectroux X6 LDS — 6 500 Pa, 933,39 zł, 437 sold
+14. ABIR K30 — 6 500 Pa, 1 477,59 zł, 363 sold
+15. Lubluelu B40 — 5 800 Pa, 568,39 zł, 283 sold
+16. Redroad R11 — 20 000 Pa, 893,39 zł, 179 sold
+17. Xiaomi Robot Vacuum 5 Pro — 20 000 Pa, 2 662,39 zł, 147 sold
+18. Lubluelu S1000 — 10 000 Pa (prod.) / 11 000 Pa (Ali), 1 722,59 zł, 143 sold
+19. MOVA E40 Ultra — 19 000 Pa, 1 749,00 zł, 138 sold
+20. ECOVACS DEEBOT X12 PRO OMNI — 22 000 Pa, 2 454,99 zł, 107 sold
+
+## 20 Cordless Stick Vacuums (AliExpress Snapshot 25 Dec 2026)
+1. Laresar V11 — 75 kPa, up to 90 min ECO / 60 std / 30 TURBO, 624,19 zł, 40k+ sold
+2. Laresar V7 — 50 kPa, up to 60 min, 522,19 zł, 20k+ sold
+3. BUTURE VC90 — 55 kPa (prod.) / 65 kPa (Ali), up to 60 min, 535,39 zł, 10k+ sold
+4. Laresar X11 — 30 kPa (test) / 55 kPa (prod.), 60 ECO / 35 MID / 17 MAX, 515,59 zł, 10k+ sold
+5. Laresar V10 Lite — 38 kPa, up to 45 min ECO / 20 min MAX, 337,59 zł, 6k+ sold
+6. COTIAR V22 — 55–65 kPa, up to 60 min ECO, 423,59 zł, 4k+ sold
+7. COTIAR R11 — 25 kPa (test) / 50 kPa (prod.), 60 MIN / 30 MID / 20 MAX, 290,39 zł, 4k+ sold
+8. Erabros EV2 — 55 kPa, not confirmed, 330,07 zł, 2k+ sold
+9. Tdyon 750 W / 85 kPa — 85 kPa*, up to 80 min*, 441,19 zł, 1k+ sold
+10. Erabros EV7 — 70 kPa, up to 70 min, 489,39 zł, 828 sold
+11. Lubluelu P4 — 30 kPa*, up to 40 min*, 393,19 zł, 615 sold
+12. INSE I8 (przewodowy) — 25 kPa*, unlimited (corded), 311,19 zł, 365 sold
+13. COTIAR V30 PRO — 75 kPa*, up to 95 min*, 542,99 zł, 354 sold
+14. INSE S9X — 30 kPa / 150 AW (prod.), up to 55 min, 379,79 zł, 203 sold
+15. Proscenic P20 OnePass — 70 kPa, up to 70 min, 657,99 zł, 193 sold
+16. Lubluelu 206 / P5 — 35 kPa (prod.) / 45 kPa (Ali), up to 50 min, 498,59 zł, 184 sold
+17. INSE S3P — 45 kPa*, up to 55 min*, 401,39 zł, 97 sold
+18. Lefant V1 — 40 kPa, up to 42 min, 390,19 zł, 72 sold
+19. Tineco PURE ONE A50S Plus — 185 AW (prod.) / 220 AW (Ali), up to 70 min, 1 356,39 zł, 70 sold
+20. Tineco PURE ONE STATION 5 Pro — 200 AW, up to 100 min, 2 263,39 zł, 44 sold
 
 ## 28 Scenarios (PL)
 - [Czy odkurzacz pionowy może wciągnąć ogon kota?](sytuacje/czy-odkurzacz-moze-wciagnac-ogon-kota/index.html) — Dlaczego obrotowa elektroszczotka jest groźniejsza od samego ciągu powietrza i jak bezpiecznie reagować.

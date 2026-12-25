@@ -172,19 +172,22 @@
   var catPanels = {
     robots: qs('#robots-panel'),
     sticks: qs('#sticks-panel'),
+    'ali-robots': qs('#ali-robots-panel'),
+    'ali-sticks': qs('#ali-sticks-panel'),
   };
   var activeCategory = 'robots';
 
   function setCategory(next) {
-    if (next !== 'robots' && next !== 'sticks') return;
+    if (!catPanels[next]) return;
     activeCategory = next;
     catTabs.forEach(function (tab) {
       var isTarget = tab.getAttribute('data-cat-tab') === next;
       tab.classList.toggle('is-active', isTarget);
       tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
     });
-    if (catPanels.robots) catPanels.robots.hidden = next !== 'robots';
-    if (catPanels.sticks) catPanels.sticks.hidden = next !== 'sticks';
+    Object.keys(catPanels).forEach(function (key) {
+      if (catPanels[key]) catPanels[key].hidden = key !== next;
+    });
   }
 
   if (catTabs.length > 0) {
@@ -194,8 +197,9 @@
       });
     });
     var params = new URLSearchParams(window.location.search);
-    if (params.get('cat') === 'sticks') {
-      setCategory('sticks');
+    var catParam = params.get('cat');
+    if (catParam && catPanels[catParam]) {
+      setCategory(catParam);
     }
   }
 
@@ -590,6 +594,44 @@
       compareOpenSel: '#stick-compare-open',
       modalSel: '#stick-compare-modal',
       modalBodySel: '#stick-compare-modal-body',
+    }),
+    'ali-robots': createRankingController({
+      listSel: '#ali-r-list',
+      countSel: '#ali-r-count',
+      resetSel: '#ali-r-reset-top',
+      emptySel: '#ali-r-empty',
+      emptyResetSel: '#ali-r-empty-reset',
+      budgetSel: '#ali-r-budget',
+      needsSel: '#ali-r-needs',
+      presetsSel: '#ali-r-presets',
+      sortsSel: '#ali-r-sorts',
+      viewSel: '#ali-r-view-toggle',
+      compareBarSel: '#ali-r-compare-bar',
+      compareCountSel: '#ali-r-compare-count',
+      compareNamesSel: '#ali-r-compare-names',
+      compareClearSel: '#ali-r-compare-clear',
+      compareOpenSel: '#ali-r-compare-open',
+      modalSel: '#ali-r-compare-modal',
+      modalBodySel: '#ali-r-compare-modal-body',
+    }),
+    'ali-sticks': createRankingController({
+      listSel: '#ali-s-list',
+      countSel: '#ali-s-count',
+      resetSel: '#ali-s-reset-top',
+      emptySel: '#ali-s-empty',
+      emptyResetSel: '#ali-s-empty-reset',
+      budgetSel: '#ali-s-budget',
+      needsSel: '#ali-s-needs',
+      presetsSel: '#ali-s-presets',
+      sortsSel: '#ali-s-sorts',
+      viewSel: '#ali-s-view-toggle',
+      compareBarSel: '#ali-s-compare-bar',
+      compareCountSel: '#ali-s-compare-count',
+      compareNamesSel: '#ali-s-compare-names',
+      compareClearSel: '#ali-s-compare-clear',
+      compareOpenSel: '#ali-s-compare-open',
+      modalSel: '#ali-s-compare-modal',
+      modalBodySel: '#ali-s-compare-modal-body',
     }),
   };
 
