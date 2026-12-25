@@ -1,0 +1,133 @@
+# ==============================================================================
+# CzystyDom — Produkcja Apache / LiteSpeed .htaccess (Standard Bezpieczeństwa)
+# ==============================================================================
+# Działa zarówno w katalogu głównym (public_html/), jak i w podkatalogu testowym.
+
+# 1. Wyłączenie listowania katalogów, negocjacji nazw i podpisu serwera
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# 2. Kodowanie UTF-8 i poprawne typy MIME
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddType application/json;charset=utf-8 .json
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType application/javascript;charset=utf-8 .js .mjs
+  AddType text/css;charset=utf-8 .css
+</IfModule>
+
+# 3. Wymuszenie HTTPS oraz zabezpieczenie żądań
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Celowo bez sztywnego RewriteBase /, aby strona działała też w podkatalogu!
+
+  # Blokada niebezpiecznych metod HTTP
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|DELETE|PUT) [NC]
+  RewriteRule ^ - [F,L]
+
+  # Wymuszenie HTTPS (kompatybilne z reverse proxy / Cloudflare)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Opcjonalnie: przekierowanie z www na bez www (odkomentuj na domenie docelowej)
+  # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  # RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Blokada podstawowych wzorców ataków w parametrach URL
+  RewriteCond %{QUERY_STRING} (<|%3C)([^s]*s)+cript.*(>|%3E) [NC,OR]
+  RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+  RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2}) [OR]
+  RewriteCond %{QUERY_STRING} (\.\./|\.\.\\) [NC,OR]
+  RewriteCond %{QUERY_STRING} base64_(en|de)code\( [NC,OR]
+  RewriteCond %{QUERY_STRING} (union|select|insert|drop|concat)\s+ [NC]
+  RewriteRule ^ - [F,L]
+
+  # Blokada dostępu do ukrytych plików i katalogów (z wyjątkiem .well-known)
+  RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
+  # Routing SPA — nie przechwytuj istniejących plików oraz katalogów data/, webp/, assets/
+  RewriteCond %{REQUEST_URI} !(^|/)(data|webp|assets)/ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# 4. Blokada wrażliwych plików konfiguracyjnych, logów i kopii zapasowych
+<FilesMatch "(^\.ht|^\.env|^\.git|\.(bak|conf|dist|fla|in[ci]|log|orig|psd|sh|sql|sw[op]|yml|yaml)|package(-lock)?\.json|tsconfig\.json|composer\.(json|lock))$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 5. Bezpieczne nagłówki HTTP (OWASP / Mozilla Observatory A+)
+<IfModule mod_headers.c>
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+  Header unset Server
+
+  # HSTS — 2 lata (aktywuj wyłącznie przy działającym SSL)
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+
+  # Ścisła polityka CSP — bez 'unsafe-inline' dla skryptów i stylów
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+</IfModule>
+
+# 6. Ograniczenie rozmiaru żądania (10 MB)
+LimitRequestBody 10485760
+
+# 7. Kompresja Brotli oraz Gzip
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript application/json image/svg+xml font/woff2
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# 8. Polityka cache (po edycji CSS/JS podbij ?v= w index.html)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 5 minutes"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|mjs|webp|png|jpg|jpeg|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "stores\.json$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# 9. Ochrona przed hotlinkingiem obrazków (odkomentuj z własną domeną)
+# <IfModule mod_rewrite.c>
+#   RewriteCond %{HTTP_REFERER} !^$
+#   RewriteCond %{HTTP_REFERER} !^https?://(www\.)?twojadomena\.pl [NC]
+#   RewriteRule \.(webp|png|jpe?g|svg)$ - [F,NC,L]
+# </IfModule>
+
+# 10. Opcjonalny ErrorDocument (ustaw ścieżkę dopiero po przeniesieniu na domenę główną)
+# ErrorDocument 404 /index.html

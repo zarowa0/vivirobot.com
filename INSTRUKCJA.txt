@@ -1,7 +1,8 @@
-CzystyDom — Instrukcja wdrożenia FTP (v2.0)
+CzystyDom — Instrukcja wdrożenia FTP (v2.5)
 ==========================================
 
-Wszystkie ścieżki w plikach są WZGLĘDNE (assets/, ldb/, webp/), więc strona
+Wszystkie ścieżki w plikach są WZGLĘDNE (assets/, data/, webp/, sytuacje/,
+regulamin/, polityka-prywatnosci/, polityka-cookies/, kontakt/), więc strona
 działa 1:1 zarówno w podkatalogu testowym (np. twojadomena.pl/odkurzacze/), jak i
 w katalogu głównym domeny docelowej (public_html/).
 
@@ -11,23 +12,27 @@ w katalogu głównym domeny docelowej (public_html/).
      aby razem z resztą wgrał się plik .htaccess.
    - Zapisuj edytowane pliki w kodowaniu UTF-8 bez BOM.
 
-2. Gdzie uzupełniać treści
-   - Linki partnerskie sklepów (roboty + pionowe): ldb/wp-roboty.json
+2. Gdzie uzupełniać treści i dane właściciela
+   - Linki sklepów (roboty + pionowe): data/stores.json
+     Jeśli danego modelu nie ma w tym pliku, przycisk „Sklep” jest automatycznie ukryty.
      Przykład:
      {
        "qrevo-s-pro": "https://sklep.pl/roborock-qrevo-s-pro",
        "dyson-v15-detect": "https://sklep.pl/dyson-v15-detect"
      }
-   - Roboty sprzątające, poradnik 01–08 i FAQ: assets/app.js
-   - Odkurzacze pionowe, sekcja „Robot czy pionowy”, duety 1+1, poradnik 09–10:
+   - Dane właściciela / administratora i kontaktu (pola do ręcznej zmiany):
+     * assets/legal-data.js (oraz odpowiedni statyczny HTML w folderach:
+       regulamin/, polityka-prywatnosci/, kontakt/)
+     * W Polityce prywatności pola administratora znajdują się na końcu strony.
+   - Roboty sprzątające, poradnik 01–08 i FAQ (H3/H4 + kotwice #faq-...): assets/app.js
+   - Odkurzacze pionowe, sekcja „Robot czy pionowy”, poradnik 09–10:
      assets/sticks-data.js oraz assets/sticks-app.js
-   - Miniaturki produktów: webp/roboty/ (26 plików WebP) i webp/pionowe/ (22 pliki WebP)
+   - 28 opisów sytuacji użytkowania: sytuacje/ oraz assets/scenarios-data.js
+   - Miniaturki produktów: webp/roboty/ i webp/pionowe/
 
 3. Odświeżanie cache po zmianach w CSS lub JS
-   - W pliku index.html zwiększ numer wersji ?v=2.0 (np. na ?v=2.1)
-     przy assets/style.css, assets/app.js, assets/sticks-data.js i assets/sticks-app.js.
-   - Plik ldb/wp-roboty.json ma krótki cache (5 minut), więc linki
-     odświeżają się szybko bez zmiany kodu.
+   - W plikach HTML zwiększ numer wersji ?v=2.5 (np. na ?v=2.6) przy assets/*.css i assets/*.js.
+   - Plik data/stores.json ma krótki cache (5 minut), więc linki odświeżają się szybko.
 
 4. Przenosiny na docelową domenę
    - W pliku .htaccess możesz odkomentować przekierowanie z www na bez www,
