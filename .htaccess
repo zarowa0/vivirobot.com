@@ -48,12 +48,11 @@ AddDefaultCharset UTF-8
   # Blokada dostępu do ukrytych plików i katalogów (z wyjątkiem .well-known)
   RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
 
-  # Routing SPA — nie przechwytuj istniejących plików oraz katalogów data/, webp/, assets/
-  RewriteCond %{REQUEST_URI} !(^|/)(data|webp|assets)/ [NC]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  # Strona jest w pełni statycznym HTML (PL w katalogu głównym, EN w /en/)
+  # Nie przechwytujemy nieistniejących URL-i na index.html, aby uniknąć tzw. soft-404 w SEO.
 </IfModule>
+
+DirectoryIndex index.html
 
 # 4. Blokada wrażliwych plików konfiguracyjnych, logów i kopii zapasowych
 <FilesMatch "(^\.ht|^\.env|^\.git|\.(bak|conf|dist|fla|in[ci]|log|orig|psd|sh|sql|sw[op]|yml|yaml)|package(-lock)?\.json|tsconfig\.json|composer\.(json|lock))$">

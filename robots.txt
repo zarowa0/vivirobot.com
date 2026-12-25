@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & research crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Replace domain before production deployment
+Sitemap: https://TWOJA-DOMENA.PL/sitemap.xml

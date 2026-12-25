@@ -1,39 +1,44 @@
-CzystyDom — Instrukcja wdrożenia FTP (v2.5)
-==========================================
+CzystyDom — Instrukcja wdrożenia FTP (v3.0 — statyczny HTML PL + EN)
+====================================================================
 
-Wszystkie ścieżki w plikach są WZGLĘDNE (assets/, data/, webp/, sytuacje/,
-regulamin/, polityka-prywatnosci/, polityka-cookies/, kontakt/), więc strona
-działa 1:1 zarówno w podkatalogu testowym (np. twojadomena.pl/odkurzacze/), jak i
-w katalogu głównym domeny docelowej (public_html/).
+Strona działa jako w 100% statyczny HTML (bez potrzeby PHP, bez bazy danych i bez
+ciężkich skryptów JavaScript). To, co widzi użytkownik, dokładnie to samo widzą w
+kodzie źródłowym Googlebot, Bingbot oraz crawlery AI (GPTBot, ClaudeBot, PerplexityBot).
+
+Wszystkie ścieżki są WZGLĘDNE — pakiet działa identycznie w podkatalogu testowym
+(np. twojadomena.pl/odkurzacze/) oraz w katalogu głównym domeny (public_html/).
 
 1. Wgranie przez FTP
    - Rozpakuj archiwum i wgraj wszystkie pliki i foldery.
    - Włącz w kliencie FTP (np. FileZilla) pokazywanie ukrytych plików,
      aby razem z resztą wgrał się plik .htaccess.
-   - Zapisuj edytowane pliki w kodowaniu UTF-8 bez BOM.
+   - Pliki edytuj w kodowaniu UTF-8 bez BOM.
 
-2. Gdzie uzupełniać treści i dane właściciela
-   - Linki sklepów (roboty + pionowe): data/stores.json
-     Jeśli danego modelu nie ma w tym pliku, przycisk „Sklep” jest automatycznie ukryty.
-     Przykład:
+2. Struktura plików
+   - Wersja polska (domyślna): index.html, sytuacje/, regulamin/,
+     polityka-prywatnosci/, polityka-cookies/, kontakt/
+   - Wersja angielska (pełny natywny HTML): en/index.html, en/sytuacje/,
+     en/regulamin/, en/polityka-prywatnosci/, en/polityka-cookies/, en/kontakt/
+   - Lekki skrypt interakcji (filtry, sortowanie, porównywarka, kalkulator,
+     kotwice FAQ, odczyt sklepów): assets/enhance.js
+   - Style: assets/style.css
+   - Miniaturki WebP: webp/roboty/ i webp/pionowe/
+   - Pliki dla wyszukiwarek i AI: robots.txt, sitemap.xml, llms.txt
+
+3. Linki do sklepów (data/stores.json)
+   - Jeśli danego modelu nie ma w pliku data/stores.json, przycisk „Sklep” / „Store”
+     pozostaje całkowicie ukryty.
+   - Przykład:
      {
        "qrevo-s-pro": "https://sklep.pl/roborock-qrevo-s-pro",
        "dyson-v15-detect": "https://sklep.pl/dyson-v15-detect"
      }
-   - Dane właściciela / administratora i kontaktu (pola do ręcznej zmiany):
-     * assets/legal-data.js (oraz odpowiedni statyczny HTML w folderach:
-       regulamin/, polityka-prywatnosci/, kontakt/)
-     * W Polityce prywatności pola administratora znajdują się na końcu strony.
-   - Roboty sprzątające, poradnik 01–08 i FAQ (H3/H4 + kotwice #faq-...): assets/app.js
-   - Odkurzacze pionowe, sekcja „Robot czy pionowy”, poradnik 09–10:
-     assets/sticks-data.js oraz assets/sticks-app.js
-   - 28 opisów sytuacji użytkowania: sytuacje/ oraz assets/scenarios-data.js
-   - Miniaturki produktów: webp/roboty/ i webp/pionowe/
+   - Plik ma krótki cache (5 minut), więc zmiany pojawiają się szybko.
 
-3. Odświeżanie cache po zmianach w CSS lub JS
-   - W plikach HTML zwiększ numer wersji ?v=2.5 (np. na ?v=2.6) przy assets/*.css i assets/*.js.
-   - Plik data/stores.json ma krótki cache (5 minut), więc linki odświeżają się szybko.
-
-4. Przenosiny na docelową domenę
-   - W pliku .htaccess możesz odkomentować przekierowanie z www na bez www,
-     ochronę przed hotlinkingiem (wpisując swoją domenę) oraz ErrorDocument.
+4. Przed publikacją na docelowej domenie
+   - Uzupełnij pola [WPISZ ...] w plikach regulamin/, polityka-prywatnosci/
+     (dane administratora na końcu dokumentu) i kontakt/ — w obu wersjach PL i EN.
+   - W plikach robots.txt oraz sitemap.xml zamień TWOJA-DOMENA.PL na właściwą domenę.
+   - W pliku .htaccess możesz odkomentować przekierowanie www -> bez www oraz
+     ochronę przed hotlinkingiem obrazków.
+   - Po zmianach w assets/style.css lub assets/enhance.js podbij numer ?v=3.0 w HTML.

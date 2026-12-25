@@ -1980,6 +1980,11 @@ button, select {
 /* Versus Section (#porownanie) */
 .versus-table-wrap {
   margin-top: 30px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: #fff;
 }
 
 .versus-table {
@@ -3696,3 +3701,440 @@ button, select {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---------- Static HTML / Zero-JS Progressive Enhancement ---------- */
+[hidden] {
+  display: none !important;
+}
+
+a.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+a.lang-btn.is-active,
+a.lang-btn[aria-current="page"] {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--plum);
+}
+
+/* Native <details>/<summary> FAQ items (works with zero JS; # anchor always visible) */
+.faq-row-wrap {
+  position: relative;
+  border-bottom: 1px solid rgba(184, 203, 213, 0.75);
+  scroll-margin-top: 90px;
+}
+
+.faq-row-wrap:last-child {
+  border-bottom: 0;
+}
+
+.faq-row-wrap:target {
+  background: rgba(211, 241, 234, 0.25);
+  margin: 0 -12px;
+  padding-left: 12px;
+  padding-right: 12px;
+  border-radius: 3px;
+}
+
+.faq-row-wrap > details.faq-item {
+  padding: 18px 0;
+  border-bottom: 0;
+}
+
+details.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+details.faq-item summary.faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding-right: 40px;
+  cursor: pointer;
+  color: var(--ink);
+  border-radius: 2px;
+  transition: color 0.16s ease;
+}
+
+details.faq-item summary.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item summary.faq-summary:hover {
+  color: var(--plum);
+}
+
+details.faq-item summary.faq-summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+details.faq-item summary.faq-summary .faq-heading {
+  flex: 1;
+  display: block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.faq-row-wrap > .faq-anchor {
+  position: absolute;
+  top: 22px;
+  right: 0;
+}
+
+.faq-row-wrap:target > .faq-anchor {
+  right: 12px;
+}
+
+details.faq-item > .faq-panel {
+  margin-top: 12px;
+  padding-right: 12px;
+}
+
+@media (min-width: 640px) {
+  details.faq-item summary.faq-summary .faq-heading {
+    font-size: 17px;
+  }
+  details.faq-item > .faq-panel {
+    padding-right: 40px;
+  }
+}
+
+/* Native <details>/<summary> Guide articles (all text readable in HTML) */
+details.guide-card {
+  display: block;
+  padding: 0;
+  cursor: default;
+}
+
+details.guide-card[open] {
+  grid-column: 1 / -1;
+  background: #fff;
+  border-color: var(--plum);
+}
+
+summary.guide-summary {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 26px;
+  cursor: pointer;
+}
+
+summary.guide-summary::-webkit-details-marker {
+  display: none;
+}
+
+summary.guide-summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+details.guide-card[open] summary.guide-summary {
+  height: auto;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+
+details.guide-card[open] .guide-cta-closed {
+  display: none;
+}
+
+.guide-cta-open {
+  display: none;
+}
+
+details.guide-card[open] .guide-cta-open {
+  display: inline;
+}
+
+.guide-full-body {
+  padding: 22px 26px 26px;
+  display: grid;
+  gap: 20px;
+}
+
+.guide-section-item h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.guide-section-item p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.guide-airflow-fig {
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+
+.guide-airflow-fig img {
+  max-height: 130px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+}
+
+.guide-airflow-fig figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .guide-airflow-fig {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+/* Native <details> product specs */
+details.tile-details-box,
+details.row-details-box {
+  margin-top: 12px;
+  border-top: 1px solid rgba(184, 203, 213, 0.7);
+  padding-top: 10px;
+}
+
+details.tile-details-box > summary,
+details.row-details-box > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+details.tile-details-box > summary::-webkit-details-marker,
+details.row-details-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.tile-details-box > summary::after,
+details.row-details-box > summary::after {
+  content: "▾";
+  font-size: 12px;
+  transition: transform 0.16s ease;
+}
+
+details.tile-details-box[open] > summary::after,
+details.row-details-box[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+/* Category panel + tile / row helpers */
+.is-highlight-pulse {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(0, 158, 140, 0.18);
+  transition: box-shadow 0.25s ease;
+}
+
+/* List view switches existing tiles into horizontal rows via CSS only */
+.robot-list.is-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.robot-list.is-list > .product-tile {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+}
+
+.robot-list.is-list > .product-tile .tile-media {
+  height: 112px;
+  border-bottom: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(184, 203, 213, 0.65);
+}
+
+.robot-list.is-list > .product-tile .tile-body {
+  padding: 0;
+}
+
+@media (max-width: 560px) {
+  .robot-list.is-list > .product-tile {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .robot-list.is-list > .product-tile .tile-media {
+    height: 80px;
+  }
+}
+
+/* Interactive filter & advisor states */
+.advisor-opt {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.advisor-opt:hover {
+  border-color: var(--plum);
+}
+
+.advisor-opt[aria-pressed="true"] {
+  border-color: var(--plum);
+  background: var(--plum);
+  color: #fff;
+}
+
+.advisor-result--robot {
+  border-color: var(--teal);
+  background: rgba(211, 241, 234, 0.72);
+}
+
+.advisor-result--stick {
+  border-color: var(--plum);
+  background: rgba(236, 224, 250, 0.72);
+}
+
+.advisor-result--both {
+  border-color: var(--sun-line);
+  background: rgba(255, 242, 207, 0.78);
+}
+
+.duet-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.duet-link-btn--teal {
+  color: var(--teal);
+}
+
+.duet-link-btn--plum {
+  color: var(--plum);
+}
+
+/* Native <dialog> styling for .htaccess preview in dev/preview footer */
+dialog.htaccess-dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-height: 86vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(19, 34, 46, 0.25);
+}
+
+dialog.htaccess-dialog::backdrop {
+  background: rgba(19, 34, 46, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.htaccess-dialog-inner {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 86vh;
+}
+
+.htaccess-code {
+  margin: 0;
+  padding: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: #13222e;
+  color: #e6f2f6;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 48vh;
+  white-space: pre;
+}
+
+.htaccess-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.footer-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.footer-action-btn:hover {
+  color: var(--teal);
+}
+
+.footer-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--plum);
+  text-decoration: none;
+}
+
+.footer-download-link:hover {
+  color: var(--plum-dark);
+}
+
+.shop-btn {
+  text-decoration: none;
+}
+
