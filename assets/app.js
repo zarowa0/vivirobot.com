@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const AFFILIATE_LINKS_URL = 'ldb/wp-roboty.json?ver=1.0';
+  const AFFILIATE_LINKS_URL = 'data/stores.json?ver=1.0';
   const BRAND_LOGOS_PATH = 'webp/roboty/';
   const USE_EXTERNAL_BRAND_LOGOS = true;
   const LOCALE_STORAGE_KEY = 'czystydom_lang';
@@ -835,7 +835,7 @@
           "category": "Skuteczność",
           "title": "Dlaczego same paskale (Pa) nie mówią wszystkiego o czystości podłogi",
           "summary": "Przepływ powietrza, uszczelnienie kanału i geometria szczotki liczą się co najmniej tak samo jak rekordowe liczby na pudełku.",
-          "readTime": "4 min czytania",
+          "readTime": "1 min czytania",
           "span": "wide",
           "accent": "teal",
           "sections": [
@@ -859,7 +859,7 @@
           "category": "Dopasowanie",
           "title": "Wysokość mierzona w najwyższym punkcie i pułapki pod meblami",
           "summary": "Zanim kupisz robota, zmierz prześwit w kilku punktach — wieżyczka LiDAR lub dywan potrafią zabrać cenne centymetry.",
-          "readTime": "3 min czytania",
+          "readTime": "1 min czytania",
           "span": "narrow",
           "accent": "plum",
           "sections": [
@@ -879,7 +879,7 @@
           "category": "Stacje i TCO",
           "title": "5 typów stacji dokujących i całkowity koszt posiadania (TCO)",
           "summary": "Automatyczna stacja zdejmuje część obowiązków, ale nie wszystkie — zobacz realny bilans miejsca, obsługi i wydatków po zakupie.",
-          "readTime": "5 min czytania",
+          "readTime": "1 min czytania",
           "span": "narrow",
           "accent": "slate",
           "sections": [
@@ -899,7 +899,7 @@
           "category": "Zwierzęta i alergie",
           "title": "Sierść, plątanie włosów, alergeny i strefy wokół misek",
           "summary": "Dobra nota „dla właścicieli zwierząt” miesza cztery różne sprawy. Rozdzielamy je, żeby nie żałować po pierwszym tygodniu.",
-          "readTime": "5 min czytania",
+          "readTime": "1 min czytania",
           "span": "wide",
           "accent": "teal",
           "sections": [
@@ -923,7 +923,7 @@
           "category": "Mopowanie i kuchnia",
           "title": "Pad płaski, obrotowy czy rolkowy — i czego nigdy nie wlewać do zbiornika",
           "summary": "Jak dobrać typ mopa do kuchni i paneli, dlaczego gorąca woda to nie dezynfekcja i jak uniknąć zniszczenia pompy.",
-          "readTime": "4 min czytania",
+          "readTime": "1 min czytania",
           "span": "wide",
           "accent": "plum",
           "sections": [
@@ -947,7 +947,7 @@
           "category": "Nawigacja i sensory",
           "title": "Nawigacja to nie omijanie przeszkód: LiDAR, kamera i ciemne podłogi",
           "summary": "Robot może tworzyć wzorową mapę mieszkania, a mimo to wjechać w płaski kabel ładowarki albo zgubić się przy czarnym dywanie.",
-          "readTime": "4 min czytania",
+          "readTime": "1 min czytania",
           "span": "narrow",
           "accent": "slate",
           "sections": [
@@ -967,7 +967,7 @@
           "category": "Prywatność i smart home",
           "title": "Matter, chmura, kamera i bezpieczne przygotowanie robota do sprzedaży",
           "summary": "Nowoczesny robot przetwarza mapy i harmonogramy Twojego domu. Proste kroki, które naprawdę ograniczają ryzyko.",
-          "readTime": "4 min czytania",
+          "readTime": "1 min czytania",
           "span": "narrow",
           "accent": "teal",
           "sections": [
@@ -987,7 +987,7 @@
           "category": "Bateria i serwis",
           "title": "Żywotność akumulatora, naprawy, części i różnice między rynkami",
           "summary": "Kiedy bateria wymaga wymiany, co realnie oznaczają unijne przepisy od 2027 r. i na co uważać przy zakupie sprzętu z zagranicy.",
-          "readTime": "4 min czytania",
+          "readTime": "1 min czytania",
           "span": "wide",
           "accent": "plum",
           "sections": [
@@ -1166,22 +1166,62 @@
         {
           "id": "faq-zastapi-odkurzacz",
           "question": "Czy robot sprzątający całkowicie zastąpi zwykły odkurzacz?",
-          "answer": "Nie. Robot świetnie utrzymuje codzienną czystość na panelach, płytkach i niskich dywanach, dzięki czemu rzadziej sięgasz po odkurzacz ręczny. Nadal jednak potrzebujesz tradycyjnego sprzętu do schodów, kanapy, materaca, grubego dywanu i gruntownego sprzątania."
+          "answer": "Nie — oba urządzenia najlepiej traktować jako uzupełniające się narzędzia do różnych zadań.",
+          "subSections": [
+            {
+              "heading": "Co robot przejmie codziennie",
+              "body": "Panele, płytki, niskie dywany, codzienny kurz i piasek przy drzwiach — dzięki czemu rzadziej wyciągasz duży odkurzacz."
+            },
+            {
+              "heading": "Do czego zostaje sprzęt ręczny",
+              "body": "Schody, kanapy, materace, wnętrze samochodu, grube dywany i szybkie sprzątnięcie rozsypanego bałaganu."
+            }
+          ]
         },
         {
           "id": "faq-stacja-mopy",
           "question": "Czy warto dopłacić do stacji, która sama myje mopy?",
-          "answer": "Tak, jeśli chcesz regularnie odświeżać kuchnię i przedpokój bez codziennego płukania nakładek. Przy samym odkurzaniu tańsza stacja opróżniająca w zupełności wystarcza i zajmuje mniej miejsca — pamiętaj jednak, że każda baza wymaga okresowego czyszczenia tacki i zbiorników."
+          "answer": "Dopłata ma sens przede wszystkim wtedy, gdy mopujesz częściej niż raz w tygodniu.",
+          "subSections": [
+            {
+              "heading": "Stacja samoopróżniająca (tylko kurz)",
+              "body": "Mniejsza, tańsza i wystarczająca, jeśli głównie odkurzasz, a nakładkę myjącą wypierzesz ręcznie raz na jakiś czas."
+            },
+            {
+              "heading": "Pełna stacja myjąco-susząca",
+              "body": "Świetna w kuchni, przedpokoju i przy zwierzętach. Pamiętaj jednak, że tackę i zbiorniki trzeba okresowo umyć."
+            }
+          ]
         },
         {
           "id": "faq-moc-ssania",
           "question": "Czy wyższa moc ssania (Pa) zawsze oznacza lepsze odkurzanie?",
-          "answer": "Nie. Paskale opisują tylko podciśnienie w jednym punkcie układu. Realną skuteczność kształtują jednocześnie przepływ powietrza, geometria szczotki, uszczelnienie kanału i prędkość jazdy. Na gładkich podłogach 8 000–10 000 Pa zwykle wystarcza."
+          "answer": "Nie — paskale opisują tylko podciśnienie w jednym punkcie układu ssącego.",
+          "subSections": [
+            {
+              "heading": "Co jeszcze wpływa na efekt",
+              "body": "Przepływ powietrza, budowa i docisk szczotki, uszczelnienie kanału oraz to, jak wolno robot przejeżdża przez brud."
+            },
+            {
+              "heading": "Ile zwykle wystarcza",
+              "body": "Na gładkich panelach i płytkach 8 000–10 000 Pa bez trudu zbiera kurz, okruchy i codzienny piasek."
+            }
+          ]
         },
         {
           "id": "faq-siersc-wlosy",
           "question": "Czy robot poradzi sobie z sierścią, długimi włosami i żwirkiem z kuwety?",
-          "answer": "Na twardych podłogach i niskich dywanach radzi sobie bardzo dobrze przy szczotce anti-tangle, szczelnym filtrze i stacji opróżniającej. Systemy omijania nie dają jednak 100% gwarancji na odchody zwierząt — wokół kuwety i misek zawsze ustaw strefę wykluczoną."
+          "answer": "Na twardych podłogach i niskich dywanach radzi sobie bardzo dobrze, o ile dobierzesz odpowiednią konstrukcję.",
+          "subSections": [
+            {
+              "heading": "Na co zwrócić uwagę w modelu",
+              "body": "Szczotka anti-tangle (gumowa lub z grzebieniem), szczelny filtr oraz stacja opróżniająca zmniejszająca kontakt z sierścią."
+            },
+            {
+              "heading": "Ograniczenia bezpieczeństwa",
+              "body": "Żadna kamera AI nie gwarantuje 100% ominięcia odchodów — wokół kuwety i misek zawsze ustaw strefę wykluczoną."
+            }
+          ]
         },
         {
           "id": "faq-kuchnia-chemia",
@@ -1211,7 +1251,17 @@
         {
           "id": "faq-matter-prywatnosc",
           "question": "Czy wsparcie dla Matter oznacza, że robot jest w pełni bezpieczny prywatnościowo?",
-          "answer": "Nie. Matter ujednolica sterowanie w smart home (start, tryb, status), ale nie zastępuje oceny aplikacji i chmury producenta. Używaj silnego hasła z 2FA, aktualizuj firmware, wyłącz kamerę, gdy nie jest potrzebna, i podłącz sprzęt do sieci gościnnej Wi-Fi."
+          "answer": "Nie — Matter ujednolica lokalne sterowanie w smart home, ale nie zastępuje oceny aplikacji i chmury producenta.",
+          "subSections": [
+            {
+              "heading": "Co realnie daje Matter",
+              "body": "Wygodne uruchamianie, pauzę, wybór trybu i podgląd statusu w jednej aplikacji bez mnożenia dodatkowych integracji."
+            },
+            {
+              "heading": "Proste nawyki bezpieczeństwa",
+              "body": "Silne hasło z 2FA, aktualny firmware, wyłączona kamera (gdy nie jest potrzebna) i sieć gościnna Wi-Fi lub VLAN dla IoT."
+            }
+          ]
         },
         {
           "id": "faq-sprzedaz-reset",
@@ -1221,7 +1271,17 @@
         {
           "id": "faq-bateria-ue",
           "question": "Czy od 2027 r. każdy robot w Europie będzie miał baterię wymienianą bez serwisu?",
-          "answer": "Nie należy tego tak upraszczać. Unijne przepisy dotyczące wymiennych baterii przenośnych wchodzą od 18 lutego 2027 r., ale obejmują konkretne kategorie produktów i przewidują wyjątki (m.in. dla urządzeń narażonych na wodę). Zawsze sprawdź zasady dla konkretnego modelu."
+          "answer": "Nie należy tego tak upraszczać — przepisy obejmują konkretne kategorie i przewidują wyjątki.",
+          "subSections": [
+            {
+              "heading": "Od kiedy wchodzą zasady",
+              "body": "Unijne wymogi dotyczące wymiennych baterii przenośnych obowiązują od 18 lutego 2027 r. dla objętych nimi urządzeń."
+            },
+            {
+              "heading": "Dlaczego mogą być wyjątki",
+              "body": "Część sprzętów narażonych na wodę lub wymagających szczelnej konstrukcji podlega odrębnym zasadom — zawsze sprawdzaj konkretny model."
+            }
+          ]
         },
         {
           "id": "faq-bateria-uszkodzona",
@@ -1231,12 +1291,32 @@
         {
           "id": "faq-global-zakup",
           "question": "Czy mogę kupić robota z innego kraju lub kontynentu?",
-          "answer": "Zwróć uwagę na napięcie zasilania stacji (100–240 V vs wersje jednonapięciowe), rodzaj wtyczki, blokadę regionalną aplikacji, język komunikatów, dostępność worków i filtrów oraz to, kto realizuje gwarancję w Twoim kraju."
+          "answer": "Możesz, ale przed zamówieniem koniecznie zweryfikuj cztery kluczowe punkty zgodności.",
+          "subSections": [
+            {
+              "heading": "Zasilanie i wersja aplikacji",
+              "body": "Sprawdź napięcie stacji (100–240 V vs jednonapięciowa), typ wtyczki, ewentualną blokadę regionalną serwera i język komunikatów."
+            },
+            {
+              "heading": "Części i gwarancja lokalna",
+              "body": "Upewnij się, czy w Twoim kraju kupisz worki, filtry i szczotki oraz kto realnie rozpatrzy ewentualną reklamację."
+            }
+          ]
         },
         {
           "id": "faq-koszty",
           "question": "Ile realnie kosztuje utrzymanie robota w ciągu roku?",
-          "answer": "Najczęściej wymieniasz worki do stacji (co kilka tygodni), filtr co kilka miesięcy oraz nakładki i szczotki raz lub dwa razy w roku. W typowym mieszkaniu to zwykle ok. 150–450 zł rocznie, zależnie od metrażu, zwierząt i cen części."
+          "answer": "W typowym mieszkaniu to zwykle ok. 150–450 zł rocznie, zależnie od metrażu, zwierząt i wyboru oryginałów lub zamienników.",
+          "subSections": [
+            {
+              "heading": "Typowa częstotliwość wymian",
+              "body": "Worki do stacji co kilka tygodni, filtr co 2–4 miesiące, a nakładki mopujące i szczotki raz lub dwa razy w roku."
+            },
+            {
+              "heading": "Jak nie przepłacać",
+              "body": "Kupuj sprawdzone pakiety części po SKU konkretnego modelu i regularnie czyść tackę stacji oraz bieżnik kół."
+            }
+          ]
         },
         {
           "id": "faq-dzieci-pilot",
@@ -1654,7 +1734,7 @@
           "category": "Performance",
           "title": "Why suction numbers (Pa) alone do not prove clean floors",
           "summary": "Airflow, duct sealing, brush agitation, and drive speed work together — big Pa ratings on the box only tell half the story.",
-          "readTime": "4 min read",
+          "readTime": "1 min read",
           "span": "wide",
           "accent": "teal",
           "sections": [
@@ -1678,7 +1758,7 @@
           "category": "Fit & clearances",
           "title": "Measure height at the tallest point — and watch dark stairs",
           "summary": "A 30-second tape-measure check prevents dusty islands under couches and explains why cliff sensors have limits.",
-          "readTime": "3 min read",
+          "readTime": "1 min read",
           "span": "narrow",
           "accent": "plum",
           "sections": [
@@ -1698,7 +1778,7 @@
           "category": "Docks & TCO",
           "title": "5 dock types and real total cost of ownership (TCO)",
           "summary": "Auto-wash docks reduce daily chores dramatically, but none are zero-maintenance. Plan floor space and ongoing consumables upfront.",
-          "readTime": "5 min read",
+          "readTime": "1 min read",
           "span": "narrow",
           "accent": "slate",
           "sections": [
@@ -1718,7 +1798,7 @@
           "category": "Pets & allergies",
           "title": "Pet hair, anti-tangle rollers, allergies, and bowl zones",
           "summary": "A single \"great for pets\" label hides four separate behaviors. Split them apart so shedding season stays effortless.",
-          "readTime": "5 min read",
+          "readTime": "1 min read",
           "span": "wide",
           "accent": "teal",
           "sections": [
@@ -1742,7 +1822,7 @@
           "category": "Mopping & kitchen",
           "title": "Flat pad vs dual-spin vs roller mop — and what never goes in the tank",
           "summary": "Match mop hardware to your floors, learn why hot-water washing is not disinfection, and protect your internal water pump.",
-          "readTime": "4 min read",
+          "readTime": "1 min read",
           "span": "wide",
           "accent": "plum",
           "sections": [
@@ -1766,7 +1846,7 @@
           "category": "Navigation & sensors",
           "title": "Navigation is not obstacle avoidance: LiDAR, cameras, and cables",
           "summary": "A robot can map your floorplan with surgical precision and still swallow a flat phone charger or snag on a stray sock.",
-          "readTime": "4 min read",
+          "readTime": "1 min read",
           "span": "narrow",
           "accent": "slate",
           "sections": [
@@ -1786,7 +1866,7 @@
           "category": "Privacy & smart home",
           "title": "Matter, cloud maps, cameras, and safe resale resets",
           "summary": "Modern robots process floorplans and home schedules. Practical steps that keep smart cleaning under your control.",
-          "readTime": "4 min read",
+          "readTime": "1 min read",
           "span": "narrow",
           "accent": "teal",
           "sections": [
@@ -1806,7 +1886,7 @@
           "category": "Battery & global ownership",
           "title": "Li-Ion lifespan, EU 2027 battery rules, and buying across regions",
           "summary": "How long batteries last, what regional rules carefully mean, and what to check before importing a model from abroad.",
-          "readTime": "4 min read",
+          "readTime": "1 min read",
           "span": "wide",
           "accent": "plum",
           "sections": [
@@ -1985,22 +2065,62 @@
         {
           "id": "faq-zastapi-odkurzacz",
           "question": "Can a robot vacuum completely replace a traditional vacuum?",
-          "answer": "No. It excels at daily maintenance across hard floors and low rugs so you drag out a full-size vacuum far less often. You still need a traditional machine for stairs, upholstery, mattresses, deep carpet piles, and heavy messes."
+          "answer": "No — they work best as complementary tools handling different chores.",
+          "subSections": [
+            {
+              "heading": "What a robot handles daily",
+              "body": "Hard floors, low rugs, everyday dust, and entryway grit — cutting back how often you haul out a full-size vacuum."
+            },
+            {
+              "heading": "Where a manual vacuum stays essential",
+              "body": "Stairs, sofas, mattresses, car interiors, plush carpets, and sudden heavy spills."
+            }
+          ]
         },
         {
           "id": "faq-stacja-mopy",
           "question": "Is a mop-washing dock worth paying extra for?",
-          "answer": "Yes, if you mop kitchens and entryways regularly and dislike hand-rinsing pads after every cycle. For dry vacuuming or occasional damp passes, a smaller auto-empty dock works well — just remember every dock still needs periodic tray and tank cleaning."
+          "answer": "It pays off most if you mop more than once a week.",
+          "subSections": [
+            {
+              "heading": "Auto-empty dock (dust only)",
+              "body": "Smaller, more affordable, and plenty when dry vacuuming matters most and you rarely run wet pads."
+            },
+            {
+              "heading": "Full wash-and-dry dock",
+              "body": "Great for kitchens, entryways, and pets. Remember every dock still needs periodic tray and tank rinsing."
+            }
+          ]
         },
         {
           "id": "faq-moc-ssania",
           "question": "Does a higher Pa suction rating always mean cleaner floors?",
-          "answer": "No. Pascals describe peak pressure at one point in the vacuum path. Real pickup depends just as much on airflow, brush geometry, duct sealing, and speed. On smooth floors, 8,000–10,000 Pa is typically plenty."
+          "answer": "No — Pascals describe peak pressure at just one point in the air path.",
+          "subSections": [
+            {
+              "heading": "What matters beyond Pa",
+              "body": "Airflow volume, brush geometry, chute sealing, and how slowly the robot passes over debris."
+            },
+            {
+              "heading": "What is usually plenty",
+              "body": "On smooth hard floors, 8,000–10,000 Pa comfortably lifts everyday dust, crumbs, and grit."
+            }
+          ]
         },
         {
           "id": "faq-siersc-wlosy",
           "question": "How well do robots handle pet fur, long hair, and litter?",
-          "answer": "Very well on hard floors and low rugs when paired with an anti-tangle brush, tight filtration, and an auto-empty dock. Still, no AI obstacle camera guarantees 100% pet-waste avoidance — keep no-go zones around bowls and litter boxes."
+          "answer": "Very well on hard floors and low rugs when matched with the right brush and dock setup.",
+          "subSections": [
+            {
+              "heading": "Features worth prioritizing",
+              "body": "Anti-tangle roller (rubber or combing teeth), sealed filtration, and an auto-empty dock."
+            },
+            {
+              "heading": "Safety limits to keep in mind",
+              "body": "No AI camera guarantees 100% pet-waste avoidance — keep no-go zones around litter boxes and bowls."
+            }
+          ]
         },
         {
           "id": "faq-kuchnia-chemia",
@@ -2030,7 +2150,17 @@
         {
           "id": "faq-matter-prywatnosc",
           "question": "Does Matter certification guarantee full privacy and security?",
-          "answer": "No. Matter standardizes local smart-home controls (start, pause, mode, status), not an entire manufacturer’s cloud or app security. Use strong passwords with MFA, keep firmware updated, disable unused cameras/mics, and isolate on a guest Wi-Fi or IoT VLAN."
+          "answer": "No — Matter standardizes local smart-home control rather than auditing an entire cloud ecosystem.",
+          "subSections": [
+            {
+              "heading": "What Matter actually gives you",
+              "body": "Consistent start, pause, mode, and status controls inside your preferred smart-home app."
+            },
+            {
+              "heading": "Smart privacy habits",
+              "body": "Strong password with MFA, timely firmware updates, unused cameras switched off, and guest Wi-Fi or IoT VLAN isolation."
+            }
+          ]
         },
         {
           "id": "faq-sprzedaz-reset",
@@ -2040,7 +2170,17 @@
         {
           "id": "faq-bateria-ue",
           "question": "Will every robot in Europe have a user-swappable battery in 2027?",
-          "answer": "Not automatically. EU portable battery rules take effect February 18, 2027 for covered product categories, yet include specific legal exceptions (such as certain appliances exposed to water). Check rules and parts availability per model."
+          "answer": "Not automatically — the regulation covers defined product groups and includes specific exceptions.",
+          "subSections": [
+            {
+              "heading": "When rules apply",
+              "body": "EU portable battery rules take effect February 18, 2027 for covered appliance categories."
+            },
+            {
+              "heading": "Why exceptions exist",
+              "body": "Certain appliances exposed to water or requiring sealed housings follow distinct rules — check parts availability per model."
+            }
+          ]
         },
         {
           "id": "faq-bateria-uszkodzona",
@@ -2050,12 +2190,32 @@
         {
           "id": "faq-global-zakup",
           "question": "What should I watch out for when buying from another country?",
-          "answer": "Confirm dock voltage compatibility (100–240 V vs single-voltage), plug adapters, regional app servers, local language support, spare bags/filters, and who honors the warranty where you live."
+          "answer": "Before ordering cross-border, verify four practical compatibility details.",
+          "subSections": [
+            {
+              "heading": "Power and app servers",
+              "body": "Confirm dock voltage (100–240 V vs single-voltage), plug adapters, regional app restrictions, and voice language."
+            },
+            {
+              "heading": "Parts and local warranty",
+              "body": "Check availability of spare bags, filters, and brushes plus who honors warranty claims in your country."
+            }
+          ]
         },
         {
           "id": "faq-koszty",
           "question": "What are typical annual maintenance costs?",
-          "answer": "Plan on replacing dust bags (every few weeks), filters every few months, and pads/brushes once or twice a year. Exact totals vary widely by country, floor area, shedding pets, and genuine vs third-party parts."
+          "answer": "Exact totals vary by region, floor area, shedding pets, and genuine vs third-party consumables.",
+          "subSections": [
+            {
+              "heading": "Typical replacement cadence",
+              "body": "Dust bags every few weeks, filters every 2–4 months, and mop pads or brushes once or twice a year."
+            },
+            {
+              "heading": "Keeping costs reasonable",
+              "body": "Order verified multipacks matched to your exact SKU and rinse dock trays and wheel treads routinely."
+            }
+          ]
         },
         {
           "id": "faq-dzieci-pilot",
@@ -2531,11 +2691,6 @@
           a.target = '_blank';
           a.rel = 'nofollow sponsored noopener noreferrer';
           actions.appendChild(a);
-        } else {
-          const s = el('span', 'shop-btn shop-btn--disabled', t.shopBtn);
-          s.setAttribute('aria-disabled', 'true');
-          s.title = t.shopUnavailableTitle;
-          actions.appendChild(s);
         }
         const cBtn = el('button', 'compare-toggle', compared ? t.compareAdded : t.compareAdd);
         cBtn.type = 'button';
@@ -2593,11 +2748,6 @@
         a.target = '_blank';
         a.rel = 'nofollow sponsored noopener noreferrer';
         actionWrap.appendChild(a);
-      } else {
-        const s = el('span', 'shop-btn shop-btn--disabled', t.shopBtn);
-        s.setAttribute('aria-disabled', 'true');
-        s.title = t.shopUnavailableTitle;
-        actionWrap.appendChild(s);
       }
       main.appendChild(actionWrap);
       li.appendChild(main);
@@ -2930,18 +3080,118 @@
     setText('faq-eyebrow', data.faq.eyebrow);
     setText('pytania-heading', data.faq.heading);
     const faqList = document.getElementById('faq-list');
+    const openFaqIds = new Set();
+    faqList.querySelectorAll('.faq-item[id]').forEach(node => {
+      const btn = node.querySelector('.faq-trigger');
+      if (btn && btn.getAttribute('aria-expanded') === 'true') openFaqIds.add(node.id);
+    });
+    const currentFaqHash = window.location.hash.replace(/^#/, '');
+    if (currentFaqHash.startsWith('faq-')) openFaqIds.add(currentFaqHash);
+
+    function buildFaqItem(item, loc) {
+      const isOpen = openFaqIds.has(item.id);
+      const wrap = el('div', 'faq-item');
+      wrap.id = item.id;
+      const heading = el('h3', 'faq-heading');
+      const trigger = el('button', 'faq-trigger');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const panelId = item.id + '-panel';
+      trigger.setAttribute('aria-controls', panelId);
+      trigger.appendChild(el('span', 'faq-question-text', item.question));
+      const chev = el('span', 'faq-chevron', '▾');
+      chev.setAttribute('aria-hidden', 'true');
+      trigger.appendChild(chev);
+
+      const panel = el('div', 'faq-panel');
+      panel.id = panelId;
+      panel.hidden = !isOpen;
+      panel.appendChild(el('p', '', item.answer));
+      if (Array.isArray(item.subSections) && item.subSections.length > 0) {
+        const subGrid = el(
+          'div',
+          item.subSections.length === 3 ? 'faq-subsections faq-subsections--3' : 'faq-subsections'
+        );
+        item.subSections.forEach(sub => {
+          const card = el('div', 'faq-subblock');
+          card.appendChild(el('h4', '', sub.heading));
+          card.appendChild(el('p', '', sub.body));
+          subGrid.appendChild(card);
+        });
+        panel.appendChild(subGrid);
+      }
+
+      trigger.addEventListener('click', () => {
+        const nextOpen = trigger.getAttribute('aria-expanded') !== 'true';
+        trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        panel.hidden = !nextOpen;
+      });
+
+      const anchor = el('a', 'faq-anchor', '#');
+      anchor.href = '#' + item.id;
+      anchor.setAttribute(
+        'aria-label',
+        (loc === 'pl' ? 'Bezpośredni link do pytania: ' : 'Direct link to this question: ') + item.question
+      );
+      anchor.addEventListener('click', () => {
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+      });
+
+      heading.appendChild(trigger);
+      heading.appendChild(anchor);
+      wrap.appendChild(heading);
+      wrap.appendChild(panel);
+      return wrap;
+    }
+
+    window.__czystydomBuildFaqItem = buildFaqItem;
+    window.__czystydomOpenFaqFromHash = function (shouldScroll) {
+      const targetId = window.location.hash.replace(/^#/, '').trim();
+      if (!targetId.startsWith('faq-')) return;
+      const itemEl = document.getElementById(targetId);
+      if (!itemEl || !itemEl.classList.contains('faq-item')) return;
+      const btn = itemEl.querySelector('.faq-trigger');
+      const panel = itemEl.querySelector('.faq-panel');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      if (panel) panel.hidden = false;
+      if (shouldScroll) {
+        window.requestAnimationFrame(() => {
+          itemEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    };
+
     faqList.innerHTML = '';
     data.faq.items.forEach(item => {
-      const details = el('details', 'faq-item');
-      details.appendChild(el('summary', '', item.question));
-      details.appendChild(el('p', '', item.answer));
-      faqList.appendChild(details);
+      faqList.appendChild(buildFaqItem(item, locale));
     });
+    window.__czystydomOpenFaqFromHash(false);
 
     setText('footer-desc', data.footer.description);
     setText('footer-sections-heading', data.footer.sectionsHeading);
     setText('footer-copyright', data.footer.copyright);
     setText('footer-disclaimer', data.footer.disclaimer);
+    setText('footer-legal-heading', locale === 'pl' ? 'Informacje' : 'Information');
+    const legalLabels = locale === 'pl'
+      ? {
+          'regulamin': 'Regulamin',
+          'polityka-prywatnosci': 'Polityka prywatności',
+          'polityka-cookies': 'Polityka cookies',
+          'kontakt': 'Kontakt',
+        }
+      : {
+          'regulamin': 'Terms of Use',
+          'polityka-prywatnosci': 'Privacy Policy',
+          'polityka-cookies': 'Cookie Policy',
+          'kontakt': 'Contact',
+        };
+    document.querySelectorAll('[data-legal-link]').forEach(el => {
+      const key = el.getAttribute('data-legal-link');
+      if (legalLabels[key]) el.textContent = legalLabels[key];
+    });
+    const legalNavEl = document.getElementById('footer-legal-nav');
+    if (legalNavEl) legalNavEl.setAttribute('aria-label', locale === 'pl' ? 'Informacje' : 'Information');
 
     setText('compare-modal-eyebrow', data.compare.eyebrow);
     setText('compare-modal-title', data.compare.title);
@@ -3021,6 +3271,11 @@
   });
 
   document.addEventListener('czystydom:rerender-robots', renderRanking);
+  window.addEventListener('hashchange', () => {
+    if (typeof window.__czystydomOpenFaqFromHash === 'function') {
+      window.__czystydomOpenFaqFromHash(true);
+    }
+  });
   renderAll();
 
   fetch(AFFILIATE_LINKS_URL)

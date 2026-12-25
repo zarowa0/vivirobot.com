@@ -823,10 +823,6 @@
           ta.target = '_blank';
           ta.rel = 'nofollow sponsored noopener noreferrer';
           actions.appendChild(ta);
-        } else {
-          var ts = el('span', 'shop-btn shop-btn--disabled', shopLabel);
-          ts.setAttribute('aria-disabled', 'true');
-          actions.appendChild(ts);
         }
         var tCmp = el(
           'button',
@@ -907,10 +903,6 @@
         a.target = '_blank';
         a.rel = 'nofollow sponsored noopener noreferrer';
         actionWrap.appendChild(a);
-      } else {
-        var s = el('span', 'shop-btn shop-btn--disabled', shopLabel);
-        s.setAttribute('aria-disabled', 'true');
-        actionWrap.appendChild(s);
       }
       main.appendChild(actionWrap);
       li.appendChild(main);
@@ -1338,18 +1330,42 @@
       });
     }
 
-    // Extra FAQ items prepended for visibility (matching app.js exact markup)
+    // Extra FAQ items prepended for visibility (matching app.js exact H3/H4 + anchor markup)
     var faq = document.getElementById('faq-list');
     if (faq) {
       faq.querySelectorAll('[data-stick-faq="1"]').forEach(function (n) { n.remove(); });
       var firstChild = faq.firstChild;
+      var activeLoc = state.locale || 'pl';
       st.extraFaqItems.forEach(function (item) {
-        var d = el('details', 'faq-item');
-        d.setAttribute('data-stick-faq', '1');
-        d.appendChild(el('summary', '', item.question));
-        d.appendChild(el('p', '', item.answer));
-        faq.insertBefore(d, firstChild);
+        var node;
+        if (typeof window.__czystydomBuildFaqItem === 'function') {
+          node = window.__czystydomBuildFaqItem(item, activeLoc);
+        } else {
+          node = el('div', 'faq-item');
+          node.id = item.id;
+          var h = el('h3', 'faq-heading');
+          var b = el('button', 'faq-trigger', item.question);
+          b.type = 'button';
+          b.setAttribute('aria-expanded', 'false');
+          var p = el('div', 'faq-panel');
+          p.id = item.id + '-panel';
+          p.hidden = true;
+          p.appendChild(el('p', '', item.answer));
+          b.addEventListener('click', function () {
+            var next = b.getAttribute('aria-expanded') !== 'true';
+            b.setAttribute('aria-expanded', next ? 'true' : 'false');
+            p.hidden = !next;
+          });
+          h.appendChild(b);
+          node.appendChild(h);
+          node.appendChild(p);
+        }
+        node.setAttribute('data-stick-faq', '1');
+        faq.insertBefore(node, firstChild);
       });
+      if (typeof window.__czystydomOpenFaqFromHash === 'function') {
+        window.__czystydomOpenFaqFromHash(true);
+      }
     }
   }
 
@@ -1441,7 +1457,7 @@
       });
     });
 
-    fetch('ldb/wp-roboty.json?ver=2.0')
+    fetch('data/stores.json?ver=2.0')
       .then(function (res) { return res.ok ? res.json() : {}; })
       .then(function (data) {
         if (data && typeof data === 'object' && !Array.isArray(data)) {
@@ -1453,6 +1469,13 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var requestedCat = params.get('cat');
+      if (requestedCat === 'sticks' || requestedCat === 'robots') {
+        state.category = requestedCat;
+      }
+    } catch (_) {}
     bindStaticEvents();
     window.setTimeout(syncAll, 0);
   });

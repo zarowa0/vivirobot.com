@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nietypowe sytuacje z domu — CzystyDom</title>
+    <meta name="description" content="Ponadczasowy zbiór praktycznych odpowiedzi na wpadki, o których rzadko mówi się w instrukcji — od ogona kota i rozbitego szkła po czarny dywan, mróz i zablokowaną stację. Zwięźle, spokojnie i bez marketingu." />
+    <meta property="og:title" content="Nietypowe sytuacje z domu — CzystyDom" />
+    <meta property="og:description" content="Ponadczasowy zbiór praktycznych odpowiedzi na wpadki, o których rzadko mówi się w instrukcji — od ogona kota i rozbitego szkła po czarny dywan, mróz i zablokowaną stację. Zwięźle, spokojnie i bez marketingu." />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/style.css?v=2.5" />
+  </head>
+  <body data-scenario-page="index">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="brand">CzystyDom</a>
+
+        <nav id="nav-desktop" class="nav-desktop" aria-label="Nawigacja główna">
+          <a href="../index.html#ranking" data-nav="0">Ranking</a>
+          <a href="../index.html#porownanie" data-nav="1">Robot czy pionowy</a>
+          <a href="index.html" data-nav="2" class="nav-active" aria-current="page">Sytuacje</a>
+          <a href="../index.html#poradnik" data-nav="3">Poradnik</a>
+          <a href="../index.html#pytania" data-nav="4">Pytania</a>
+        </nav>
+
+        <div class="header-actions">
+          <div id="lang-switch" class="lang-switch" role="group" aria-label="Język strony">
+            <button type="button" class="lang-btn is-active" data-lang="pl" aria-pressed="true">PL</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a href="../index.html#ranking" id="header-cta" class="btn btn-plum header-cta">Porównaj sprzęt</a>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Otwórz menu"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="nav-mobile" aria-label="Nawigacja mobilna" hidden>
+        <a href="../index.html#ranking" data-nav="0">Ranking</a>
+          <a href="../index.html#porownanie" data-nav="1">Robot czy pionowy</a>
+          <a href="index.html" data-nav="2" class="nav-active" aria-current="page">Sytuacje</a>
+          <a href="../index.html#poradnik" data-nav="3">Poradnik</a>
+          <a href="../index.html#pytania" data-nav="4">Pytania</a>
+        <a href="../index.html#ranking" id="mobile-cta" class="btn btn-plum nav-mobile-cta">Porównaj sprzęt</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="ambient-hero-bg scenario-page-hero">
+        <div class="container">
+          <nav aria-label="Breadcrumb" class="scenario-breadcrumb">
+            <a id="bc-home" href="../index.html">Strona główna</a>
+            <span class="scenario-breadcrumb-sep" aria-hidden="true">›</span>
+            <span id="bc-index">Nietypowe sytuacje</span>
+          </nav>
+
+          <p id="scenarios-eyebrow" class="eyebrow eyebrow-plum">Notatnik z użytkowania</p>
+          <h1 id="scenarios-h1" class="scenario-page-title">Nietypowe sytuacje z domu</h1>
+          <p id="scenarios-lead" class="scenario-page-lead">Ponadczasowy zbiór praktycznych odpowiedzi na wpadki, o których rzadko mówi się w instrukcji — od ogona kota i rozbitego szkła po czarny dywan, mróz i zablokowaną stację. Zwięźle, spokojnie i bez marketingu.</p>
+
+          <div class="scenario-hero-ctas">
+            <a id="scenarios-hero-robots" href="../index.html?cat=robots#ranking" class="btn btn-teal">Ranking robotów (20) →</a>
+            <a id="scenarios-hero-sticks" href="../index.html?cat=sticks#ranking" class="btn btn-plum">Ranking pionowych (20) →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ambient-ranking-bg scenario-body-section">
+        <div class="container">
+          <div class="scenarios-filter-bar">
+            <div id="scenarios-filters" class="scenarios-filter-group" role="group" aria-label="Filtruj sytuacje według kategorii">
+              <button type="button" class="scenarios-filter-btn is-active" data-cat="all" aria-pressed="true">Wszystkie</button>
+            <button type="button" class="scenarios-filter-btn" data-cat="pets" aria-pressed="false">Zwierzęta</button>
+            <button type="button" class="scenarios-filter-btn" data-cat="weather" aria-pressed="false">Woda i warunki</button>
+            <button type="button" class="scenarios-filter-btn" data-cat="hazards" aria-pressed="false">Pył i przedmioty</button>
+            <button type="button" class="scenarios-filter-btn" data-cat="mishaps" aria-pressed="false">Codzienne wpadki</button>
+            </div>
+            <p id="scenarios-index-count" class="scenarios-count">28 tematów</p>
+          </div>
+
+          <div id="scenarios-index-grid" class="scenarios-grid">
+            <a href="czy-odkurzacz-moze-wciagnac-ogon-kota/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--pets">Zwierzęta</span>
+              <span class="scenario-device-meta">Odkurzacz pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Czy odkurzacz pionowy może wciągnąć ogon kota?</h3>
+            <p class="scenario-card-summary">Dlaczego obrotowa elektroszczotka jest groźniejsza od samego ciągu powietrza i jak bezpiecznie reagować.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="czy-robot-sprzatajacy-moze-zjesc-chomika/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--pets">Zwierzęta</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Czy robot sprzątający może „zjeść” chomika?</h3>
+            <p class="scenario-card-summary">Wlot robota nie połknie gryzonia, ale podwozie, koła i panika zwierzęcia to bardzo realne zagrożenia.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="pies-podrzuca-robota-sprzatajacego/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--pets">Zwierzęta</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Pies złapał robota w zęby i nim rzucił — czy to groźne?</h3>
+            <p class="scenario-card-summary">Pęknięta obudowa, wieżyczka LiDAR i ukryte uszkodzenie akumulatora litowo-jonowego wymagają ostrożności.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-wjechal-w-psia-kupe/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--pets">Zwierzęta</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Robot wjechał w psią kupę — jak opanować sytuację bez większych szkód?</h3>
+            <p class="scenario-card-summary">Dlaczego kamery AI nie dają 100% pewności i jak bezpiecznie wyczyścić koła, szczotki oraz podłogę.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="mokra-wpadka-zwierzaka-siku-i-wymiociny/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--pets">Zwierzęta</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Siku lub kocie wymiociny — czy robot mopujący może to posprzątać?</h3>
+            <p class="scenario-card-summary">Mopujący robot nie jest odkurzaczem na mokro ani środkiem dezynfekującym. Oto dlaczego lepiej sprzątnąć ręcznie.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-a-zwirek-i-rozsypana-karma/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--pets">Zwierzęta</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Żwirek z kuwety, żwir akwariowy i rozsypana karma pod robotem</h3>
+            <p class="scenario-card-summary">Pojedyncze suche ziarenka to jedno, ale pełna miska chrupek, mokry żwirek czy ciężki grys to już zupełnie inny test.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="za-duzo-siersci-zapchana-stacja/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--pets">Zwierzęta</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Zbyt dużo sierści i zapchana stacja opróżniająca — co robić?</h3>
+            <p class="scenario-card-summary">Dlaczego funkcja auto-empty nie znosi nieskończonych kłębów sierści i jak udrożnić kanał bez uszkodzenia plastiku.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-na-balkonie-tarasie-i-w-deszczu/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--weather">Woda i warunki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Robot uciekł na balkon, taras lub złapał go deszcz — co teraz?</h3>
+            <p class="scenario-card-summary">Roboty sprzątające to urządzenia wyłącznie do wnętrz. Wilgoć, słońce, nierówne fugi i krawędzie szybko je wykańczają.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-na-sniegu-mrozie-i-soli-drogowej/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--weather">Woda i warunki</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Śnieg, mróz, piasek i sól drogowa zimą — co robić w przedpokoju?</h3>
+            <p class="scenario-card-summary">Topniejący śnieg z solą działa na elektronikę i panele znacznie gorzej niż zwykły kurz z lata.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-wjechal-w-wode/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--weather">Woda i warunki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Robot wjechał w miskę z wodą albo kałużę w łazience</h3>
+            <p class="scenario-card-summary">Nawet modele z funkcją mycia podłóg nie mogą zasysać stojącej wody. Co zrobić przez pierwsze 10 minut?</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="odkurzacz-pionowy-wciagnal-wode/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--weather">Woda i warunki</span>
+              <span class="scenario-device-meta">Odkurzacz pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Odkurzacz pionowy wciągnął rozlaną wodę — jak go ratować?</h3>
+            <p class="scenario-card-summary">Woda w suchym odkurzaczu ręcznym błyskawicznie dociera do filtra, silnika i elektroniki. Sprawdź bezpieczne kroki.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-obok-farelki-i-grzejnika/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--weather">Woda i warunki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Czy robot może sprzątać obok farelki lub grzejnika elektrycznego?</h3>
+            <p class="scenario-card-summary">Gorąca kratka, luźny kabel zasilający i możliwość przesunięcia lekkiego urządzenia to kiepskie połączenie.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="bateria-kaloryfer-auto-i-garaz/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--weather">Woda i warunki</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Odkurzacz przy kaloryferze, w nagrzanym aucie lub zimnym garażu</h3>
+            <p class="scenario-card-summary">Dlaczego skrajne temperatury po cichu skracają życie akumulatora litowo-jonowego i kiedy nie wolno go ładować.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="czarny-dywan-schody-i-czujniki/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--weather">Woda i warunki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Czarny dywan, schody i czujniki uskoku — dlaczego robot zawraca?</h3>
+            <p class="scenario-card-summary">Dlaczego niektóre roboty „boją się” ciemnych chodników i czemu nigdy nie wolno zaklejać sensorów przy schodach.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="pyl-gipsowy-cementowy-i-opilki-metalu/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Pył gipsowy, cementowy i opiłki metalu po wierceniu — pułapka dla sprzętu</h3>
+            <p class="scenario-card-summary">Dlaczego kurz po remoncie błyskawicznie zabija domowe filtry i niszczy silniki w robotach oraz pionowych.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="odkurzacz-a-magnes-neodymowy/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Czy odkurzacz może wciągnąć magnes neodymowy?</h3>
+            <p class="scenario-card-summary">Nie zawsze „spali elektronikę”, ale potrafi zablokować szczotkę, przykleić się do śrubki i narobić kłopotu w pojemniku.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="igly-szpilki-i-srubki-na-podlodze/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Igła, szpilka albo śrubka na podłodze — co zrobi robot?</h3>
+            <p class="scenario-card-summary">Ostre drobiazgi potrafią zablokować szczotkę, wypaść przy opróżnianiu i skaleczyć przy czyszczeniu pojemnika.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-sprzatajacy-rozbite-szklo/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Czy robot sprzątający poradzi sobie z rozbitym szkłem?</h3>
+            <p class="scenario-card-summary">Zdecydowanie nie: ostre odłamki niszczą koła i plastik, zostawiają niewidoczne drobinki i ranią przy opróżnianiu.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="odkurzanie-maki-i-cukru-pudru/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Rozsypana mąka lub cukier puder — czy można to odkurzyć?</h3>
+            <p class="scenario-card-summary">Szczypta przy blacie to nie problem, ale całe opakowanie potrafi zakleić filtr i wciągnąć wilgoć prosto do silnika.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="toner-z-drukarki-a-odkurzacz/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Rozsypany toner z drukarki — dlaczego zwykły odkurzacz odpada?</h3>
+            <p class="scenario-card-summary">Ultradrobinowy, elektrostatyczny proszek przelatuje przez filtr i rozpyla się po całym biurze lub pokoju.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="zimny-popiol-z-kominka/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Czy robot lub pionowy może wciągnąć „zimny” popiół z kominka?</h3>
+            <p class="scenario-card-summary">Nawet po wielu godzinach w popiele kryje się żar, a sam drobny pył natychmiast zabija domowy filtr.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="lego-kolczyki-i-sluchawki-pod-robotem/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--hazards">Pył i przedmioty</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Klocek LEGO, kolczyk albo słuchawka pod robotem — co robić?</h3>
+            <p class="scenario-card-summary">Drobne przedmioty znikają w pojemniku w sekundę, rysują obudowę albo ulegają uszkodzeniu przez wilgoć i szczotkę.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="gumki-do-wlosow-nici-i-wlosy/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--mishaps">Codzienne wpadki</span>
+              <span class="scenario-device-meta">Robot i pionowy</span>
+            </div>
+            <h3 class="scenario-card-title">Gumki do włosów, nici i nić dentystyczna — małe rzeczy, duży problem</h3>
+            <p class="scenario-card-summary">Cienkie włókna zaciskają się wokół osi szczotki jak imadło i potrafią spalić łożysko szybciej niż kurz.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="kabel-ladowarki-i-sznurek-rolety/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--mishaps">Codzienne wpadki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Kabel ładowarki albo sznurek od rolety wciągnięty pod robota</h3>
+            <p class="scenario-card-summary">Przewód działa jak lina holownicza — potrafi ściągnąć telefon ze stolika, przewrócić lampę i uszkodzić izolację.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="fredzle-dywanu-kontra-robot/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--mishaps">Codzienne wpadki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Frędzle dywanu kontra robot sprzątający — kto wygra?</h3>
+            <p class="scenario-card-summary">Wplątane frędzle nie tylko psują wygląd chodnika, ale potrafią ściągnąć lekki dywanik wprost pod czujniki schodów.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="jaki-plyn-do-zbiornika-robota-mopujacego/index.html" class="scenario-card scenario-card--plum">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--mishaps">Codzienne wpadki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Ocet, wybielacz albo płyn do naczyń w zbiorniku robota — czy można?</h3>
+            <p class="scenario-card-summary">Dlaczego domowa chemia pieni się, niszczy pompę i zostawia smugi — i co naprawdę wolno wlewać.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="robot-utknal-pod-kanapa/index.html" class="scenario-card scenario-card--teal">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--mishaps">Codzienne wpadki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Robot utknął pod kanapą i kręci się w pułapce — jak to rozwiązać?</h3>
+            <p class="scenario-card-summary">Wystarczy pół centymetra za mało prześwitu lub ugięte siedzisko, żeby codzienne sprzątanie kończyło się błędem.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+        <a href="miod-olej-i-slime-na-podlodze/index.html" class="scenario-card scenario-card--sun">
+          <div>
+            <div class="scenario-card-meta">
+              <span class="scenario-tag scenario-tag--mishaps">Codzienne wpadki</span>
+              <span class="scenario-device-meta">Robot sprzątający</span>
+            </div>
+            <h3 class="scenario-card-title">Rozlany miód, olej albo slime — dlaczego robot pogorszy sprawę?</h3>
+            <p class="scenario-card-summary">Lepkie i tłuste substancje w kilka sekund oblepiają rolki, koła oraz stację dokującą na całym piętrze.</p>
+          </div>
+          <span class="scenario-card-cta">Czytaj przypadek <span aria-hidden="true">→</span></span>
+        </a>
+          </div>
+
+          <aside class="scenario-cta-box scenario-cta-box--teal">
+            <p id="scenarios-bottom-eyebrow" class="eyebrow eyebrow-teal">Praktyczne zestawienie · 2026</p>
+            <h2 id="scenarios-bottom-title">Wybierasz nowy sprzęt zamiast tylko gasić pożary?</h2>
+            <p id="scenarios-bottom-body" class="scenario-cta-body">W głównym zestawieniu porównasz 20 robotów sprzątających i 20 bezprzewodowych odkurzaczy pionowych według realnych warunków w domu — bez zgadywania i bez jednej magicznej oceny.</p>
+            <div class="scenario-cta-actions">
+              <a id="scenarios-bottom-robots" href="../index.html?cat=robots#ranking" class="btn btn-teal">Zobacz ranking robotów →</a>
+              <a id="scenarios-bottom-sticks" href="../index.html?cat=sticks#ranking" class="btn btn-plum">Zobacz ranking pionowych →</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ambient-footer-bg site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a href="../index.html" class="brand">CzystyDom</a>
+            <p id="footer-desc">Przejrzyste zestawienie 20 robotów sprzątających i 20 odkurzaczy pionowych oparte na parametrach i realnych warunkach domowych.</p>
+          </div>
+          <div class="footer-links-col">
+            <nav id="footer-nav" aria-label="Linki w stopce">
+              <strong id="footer-sections-heading">Sekcje</strong>
+              <a href="../index.html#ranking" data-nav="0">Ranking</a>
+              <a href="../index.html#porownanie" data-nav="1">Robot czy pionowy</a>
+              <a href="index.html" data-nav="2">Sytuacje</a>
+              <a href="../index.html#poradnik" data-nav="3">Poradnik</a>
+              <a href="../index.html#pytania" data-nav="4">Pytania</a>
+            </nav>
+            <nav id="footer-legal-nav" aria-label="Informacje">
+              <strong id="footer-legal-heading">Informacje</strong>
+              <a href="../regulamin/index.html" data-legal-link="regulamin">Regulamin</a>
+              <a href="../polityka-prywatnosci/index.html" data-legal-link="polityka-prywatnosci">Polityka prywatności</a>
+              <a href="../polityka-cookies/index.html" data-legal-link="polityka-cookies">Polityka cookies</a>
+              <a href="../kontakt/index.html" data-legal-link="kontakt">Kontakt</a>
+            </nav>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p id="footer-copyright">© 2026 CzystyDom. Wszelkie prawa zastrzeżone.</p>
+          <p id="footer-disclaimer">Specyfikacje i orientacyjne przedziały cenowe według danych producentów. Wersja polska (PLN) i międzynarodowa (USD) przełączane automatycznie lub ręcznie.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="../assets/scenarios-data.js?v=2.5" defer></script>
+    <script src="../assets/scenarios-app.js?v=2.5" defer></script>
+  </body>
+</html>
