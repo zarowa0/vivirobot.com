@@ -1,4 +1,4 @@
-/* CzystyDom — Minimal Progressive Enhancement (~4 KB gzipped)
+/* CzystyDom - Minimal Progressive Enhancement (~4 KB gzipped)
  * All page content is 100% pre-rendered in static HTML for instant loading,
  * search engines, and AI crawlers. This script only enhances interactions.
  */
@@ -447,10 +447,10 @@
               a.textContent = def.shopLabel || 'Store';
               td.appendChild(a);
             } else {
-              td.textContent = def.missingLabel || '—';
+              td.textContent = def.missingLabel || '-';
             }
           } else {
-            td.textContent = spec[def.field] || '—';
+            td.textContent = spec[def.field] || '-';
           }
           tr.appendChild(td);
         });
